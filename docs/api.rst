@@ -70,3 +70,88 @@ API
 
 
    :rtype: AbstractContextManager[list[str | tuple[str, str]]]
+
+.. autofunction:: snapshot_cache_ops
+
+   Context manager to capture operations made on Django’s cache backends within its scope.
+   For example usage, see :ref:`snapshot-cache-operations`.
+
+   The following cache methods are captured:
+   ``add()``,
+   ``clear()``,
+   ``decr()``,
+   ``decr_version()``,
+   ``delete()``,
+   ``delete_many()``,
+   ``get()``,
+   ``get_many()``,
+   ``get_or_set()``,
+   ``has_key()`` (including ``in`` checks),
+   ``incr()``,
+   ``incr_version()``,
+   ``set()``,
+   ``set_many()``,
+   and ``touch()``.
+
+   Cache methods called internally by a captured method are not captured.
+   For example, Django’s default ``get_many()`` implementation calls ``get()`` for each key, but only the ``get_many()`` call is captured.
+   The exception is a callable ``default`` passed to ``get_or_set()``: cache operations it makes are captured, after the ``get_or_set()`` entry.
+
+   Operations are captured from all threads, by patching the cache backend classes for the duration of the context.
+
+   Async methods, such as ``aget()``, are not captured directly.
+   Django’s built-in backends implement them by calling the corresponding sync methods, which are captured, so ``await cache.aget("key")`` is captured as a ``get()`` call.
+   But some async methods call different sync methods, for example ``aget_many()`` calls ``get()`` once per key.
+
+   :param using:
+
+      The cache alias or aliases to capture operations for.
+      The default is a special value, ``"__all__"``, which captures operations on all caches configured in Django's settings.
+
+      Provide a single name to capture operations only on that cache:
+
+      .. code-block:: python
+
+        with snapshot_cache_ops(using="default") as snap:
+            ...
+
+      Provide an iterable of names to capture operations on only those caches:
+
+      .. code-block:: python
+
+        with snapshot_cache_ops(using={"default", "other"}) as snap:
+            ...
+
+   :return:
+
+      A context manager that returns a list.
+      Each cache operation executed within the context is appended to this list.
+
+      For an operation on the default cache, the entry is a tuple of the method name and the key or keys:
+
+      .. code-block:: python
+
+        ("get", "user:#")
+        ("get_many", ["product:#", "user:#"])
+
+      For an operation on a non-default cache, the entry is a tuple of the cache alias, the method name, and the key or keys:
+
+      .. code-block:: python
+
+        ("other", "get", "user:#")
+
+      Methods that take a single key, like ``get()``, record it as a string.
+      Methods that take multiple keys, like ``get_many()`` and ``set_many()``, record a sorted list of keys.
+      ``clear()`` takes no keys, so it records an empty list.
+
+      Keys are cleaned to make them stable between test runs, replacing variable parts with ``#``:
+
+      * UUIDs, in both upper and lower case.
+      * Hex hashes of 32 or more characters, in both upper and lower case, such as MD5, SHA-1, and SHA-256 digests.
+      * Django session keys.
+      * Runs of digits, anywhere in the key.
+        For example, ``user:123:v2`` becomes ``user:#:v#``.
+
+      The ``version`` argument is not captured.
+
+   :rtype: AbstractContextManager[list[tuple[str, str | list[str]] | tuple[str, str, str | list[str]]]]

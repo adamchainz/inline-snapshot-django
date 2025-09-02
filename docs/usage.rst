@@ -7,7 +7,9 @@ This list can then be compared against a snapshot using |inline-snapshots snapsh
 .. |inline-snapshots snapshot() function| replace:: inline-snapshot’s ``snapshot()`` function
 __ https://15r10nk.github.io/inline-snapshot/latest/
 
-This page covers several ways to use ``snapshot_queries()``.
+Similarly, the :func:`.snapshot_cache_ops` context manager snapshots cache operations for comparison with ``snapshot()``.
+
+This page covers several ways to use ``snapshot_queries()`` and a final section on ``snapshot_cache_ops()``.
 
 Add snapshots to a test
 -----------------------
@@ -333,3 +335,51 @@ This way, you can avoid matching irrelevant details while still ensuring that th
 
 If a fix becomes available for the fingerprinting issue, you can later update the test by removing the ``IsStr()`` call and rerunning tests with ``--inline-snapshot=fix``.
 That should replace the ``IsStr()`` call with a proper fingerprint.
+
+.. _snapshot-cache-operations:
+
+Snapshot cache operations
+-------------------------
+
+Use the :func:`.snapshot_cache_ops` context manager to capture operations made on Django’s cache, in the same way as ``snapshot_queries()``:
+
+.. code-block:: python
+   :emphasize-lines: 3,8,12
+
+   from django.test import TestCase
+   from inline_snapshot import snapshot
+   from inline_snapshot_django import snapshot_cache_ops
+
+
+   class IndexTests(TestCase):
+       def test_success(self):
+           with snapshot_cache_ops() as snap:
+               response = self.client.get("/")
+
+           assert response.status_code == 200
+           assert snap == snapshot()
+
+After running the test, inline-snapshot will fill in the ``snapshot()`` call with the captured cache operations, for example:
+
+.. code-block:: python
+
+    assert snap == snapshot(
+        [
+            ("get", "user:#:profile"),
+            ("set", "user:#:profile"),
+        ]
+    )
+
+Each entry is a tuple of the method name and the cleaned key or keys, with the cache alias first for non-default caches.
+Variable parts of keys, such as integers and UUIDs, are replaced with ``#``.
+See :func:`.snapshot_cache_ops` for details.
+
+You can use ``snapshot_queries()`` and ``snapshot_cache_ops()`` together to capture both kinds of operation:
+
+.. code-block:: python
+
+    with snapshot_queries() as queries, snapshot_cache_ops() as cache_ops:
+        response = self.client.get("/")
+
+    assert queries == snapshot()
+    assert cache_ops == snapshot()
