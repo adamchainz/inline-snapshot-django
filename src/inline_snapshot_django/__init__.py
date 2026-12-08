@@ -28,7 +28,7 @@ def snapshot_queries(
         else:
             aliases = [using]
     else:
-        aliases = list(using)
+        aliases = list(dict.fromkeys(using))
 
     # State management copied from Django’s CaptureQueriesContext
     force_debug_cursors = []

@@ -178,6 +178,16 @@ class SnapshotQueriesTests(ParametrizedTestCase, TestCase):
             ]
         )
 
+    def test_using_duplicate_database(self):
+        with snapshot_queries(using=["default", "default"]) as snap:
+            Character.objects.count()
+        assert snap == snapshot(
+            [
+                "SELECT ... FROM tests_character",
+            ]
+        )
+        assert connection.force_debug_cursor is False
+
     def test_nested(self):
         with snapshot_queries() as snap:
             Character.objects.count()

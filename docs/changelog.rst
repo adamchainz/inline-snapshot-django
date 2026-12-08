@@ -29,6 +29,10 @@ Unreleased
 
   Thanks to penenkel in `PR #46 <https://github.com/adamchainz/inline-snapshot-django/pull/46>`__.
 
+* Fix ``snapshot_queries()`` leaving debug cursor on when called with duplicate aliases.
+
+  `PR #82 <https://github.com/adamchainz/inline-snapshot-django/pull/82>`__.
+
 * Switch package build backend from setuptools to `uv_build <https://docs.astral.sh/uv/concepts/build-backend/>`__.
   This makes builds with uv about nine times faster, since uv runs the backend natively, without creating a build environment or spawning a Python process.
   Additionally, source distributions no longer include test files, which setuptools previously included incompletely, missing the files needed to actually run them.
