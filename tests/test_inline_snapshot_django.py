@@ -17,6 +17,7 @@ from django.db.backends.utils import logger as sql_logger
 from django.db.utils import OperationalError
 from django.test import SimpleTestCase, TestCase
 from django.test.utils import CaptureQueriesContext
+from django.utils.connection import ConnectionDoesNotExist
 from inline_snapshot import snapshot
 from unittest_parametrize import ParametrizedTestCase, param, parametrize
 
@@ -186,6 +187,15 @@ class SnapshotQueriesTests(ParametrizedTestCase, TestCase):
                 "SELECT ... FROM tests_character",
             ]
         )
+        assert connection.force_debug_cursor is False
+
+    def test_using_invalid_database(self):
+        with (
+            pytest.raises(ConnectionDoesNotExist),
+            snapshot_queries(using=["default", "nonexistent"]),
+        ):
+            pass  # pragma: no cover
+
         assert connection.force_debug_cursor is False
 
     def test_nested(self):
