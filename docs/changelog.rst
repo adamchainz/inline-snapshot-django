@@ -21,7 +21,7 @@ Changelog
 
   `PR #62 <https://github.com/adamchainz/inline-snapshot-django/pull/62>`__.
 
-* Add ``snapshot_cache_ops()`` to capture cache operations.
+* Add :func:`.snapshot_cache_ops` to capture cache operations.
 
   `PR #80 <https://github.com/adamchainz/inline-snapshot-django/pull/80>`__.
 
