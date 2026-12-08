@@ -225,7 +225,6 @@ To avoid this, use ``--inline-snapshot=fix`` to apply `the “fix” category <h
 
 You can then review the changes with your source control tools, like ``git diff`` or a GUI tool.
 
-
 Disable fingerprinting
 ----------------------
 
@@ -252,11 +251,10 @@ If you need to capture the exact SQL queries rather than their fingerprints, pas
 
 This can be useful for debugging or when you want to verify the precise SQL being generated.
 
-
 Handle (unintentionally) non-fingerprinted queries with dirty-equals
---------------------------------------------------
+--------------------------------------------------------------------
 
-Sometimes queries are not fingerprinted, such as when they contain SQL that isn’t yet supported by the underlying SQL parsing Rust crate, `sqlparser <https://crates.io/crates/sqlparser>`__.
+Sometimes when fingeprinting is not on, queries are not fingerprinted, such as when they contain SQL that isn’t yet supported by the underlying SQL parsing Rust crate, `sqlparser <https://crates.io/crates/sqlparser>`__.
 In such cases, do report an issue in `the sql-fingerprint repository <https://github.com/adamchainz/sql-fingerprint>`__.
 
 But to write tests before any fix is available, you can use inline-snapshot’s `dirty-equals <https://dirty-equals.helpmanual.io/latest/>`__ support.
