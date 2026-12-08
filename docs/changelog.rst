@@ -13,6 +13,10 @@ Unreleased
 
   `PR #70 <https://github.com/adamchainz/inline-snapshot-django/pull/70>`__.
 
+* Add ``snapshot_cache_ops()`` to capture cache operations.
+
+  `PR #80 <https://github.com/adamchainz/inline-snapshot-django/pull/80>`__.
+
 * Add support for turning off fingerprinting.
 
   Thanks to penenkel in `PR #46 <https://github.com/adamchainz/inline-snapshot-django/pull/46>`__.

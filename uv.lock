@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -66,8 +66,8 @@ name = "beautifulsoup4"
 version = "4.15.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "soupsieve", version = "2.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5'" },
-    { name = "soupsieve", version = "3.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
+    { name = "soupsieve", version = "2.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "soupsieve", version = "3.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz", hash = "sha256:288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7", size = 632571, upload-time = "2026-06-07T16:44:20.453Z" }
@@ -371,15 +371,15 @@ name = "django"
 version = "5.2.18"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.11.5' and python_full_version < '3.12'",
-    "python_full_version < '3.11.5'",
     "python_full_version >= '3.13'",
     "python_full_version == '3.12.*'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12'",
+    "python_full_version < '3.11.5'",
 ]
 dependencies = [
     { name = "asgiref", marker = "python_full_version < '3.12' or extra == 'group-22-inline-snapshot-django-django52' or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
     { name = "sqlparse", marker = "python_full_version < '3.12' or extra == 'group-22-inline-snapshot-django-django52' or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
-    { name = "tzdata", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform == 'win32' and extra == 'group-22-inline-snapshot-django-django52') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "tzdata", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (python_full_version >= '3.12' and extra != 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform == 'win32' and extra == 'group-22-inline-snapshot-django-django52') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/85/fe/79e692b430c7721bf4b812c328bfe687e73e3f28f56611a6a18a97e887cc/django-5.2.18.tar.gz", hash = "sha256:461c5dd06d2ea16bd5ca37d3f46e4def1d6b0fe7588c6f4e2119517bb0af8b2d", size = 10910238, upload-time = "2026-10-06T13:01:09.371Z" }
 wheels = [
@@ -395,9 +395,9 @@ resolution-markers = [
     "python_full_version == '3.12.*'",
 ]
 dependencies = [
-    { name = "asgiref", marker = "(python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
-    { name = "sqlparse", marker = "(python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
-    { name = "tzdata", marker = "(python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "asgiref", marker = "(python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sqlparse", marker = "(python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "tzdata", marker = "(python_full_version >= '3.12' and sys_platform == 'win32' and extra == 'group-22-inline-snapshot-django-django60') or (python_full_version < '3.12' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/13/1f/e4c69ec67bedee10428875a44b8b4554d0448a264b50298bfa63d2162708/django-6.0.9.tar.gz", hash = "sha256:8ce037c971f421cfb47d38c097ca233a8f6dd42d9e9501a37e02dd7d08c5cb3f", size = 10955325, upload-time = "2026-10-06T12:57:57.479Z" }
 wheels = [
@@ -465,9 +465,9 @@ dependencies = [
     { name = "accessible-pygments" },
     { name = "beautifulsoup4" },
     { name = "pygments" },
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
     { name = "sphinx-basic-ng" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ec/20/5f5ad4da6a5a27c80f2ed2ee9aee3f9e36c66e56e21c00fde467b2f8f88f/furo-2025.12.19.tar.gz", hash = "sha256:188d1f942037d8b37cd3985b955839fea62baa1730087dc29d157677c857e2a7", size = 1661473, upload-time = "2025-12-19T17:34:40.889Z" }
@@ -524,7 +524,7 @@ version = "1.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "django", version = "5.2.18", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or extra == 'group-22-inline-snapshot-django-django52' or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
-    { name = "django", version = "6.0.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "django", version = "6.0.9", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61')" },
     { name = "django", version = "6.1.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'group-22-inline-snapshot-django-django52' and extra != 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
     { name = "inline-snapshot" },
     { name = "sql-impressao" },
@@ -542,9 +542,9 @@ django61 = [
 ]
 docs = [
     { name = "furo" },
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
     { name = "sphinx-copybutton" },
 ]
 test = [
@@ -552,6 +552,7 @@ test = [
     { name = "pytest" },
     { name = "pytest-django" },
     { name = "pytest-randomly" },
+    { name = "unittest-parametrize" },
 ]
 
 [package.metadata]
@@ -575,6 +576,7 @@ test = [
     { name = "pytest", specifier = ">=9" },
     { name = "pytest-django" },
     { name = "pytest-randomly" },
+    { name = "unittest-parametrize", specifier = ">=1.9.0" },
 ]
 
 [[package]]
@@ -770,7 +772,7 @@ name = "pytest"
 version = "9.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -886,23 +888,23 @@ resolution-markers = [
     "python_full_version < '3.11.5'",
 ]
 dependencies = [
-    { name = "alabaster" },
-    { name = "babel" },
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" } },
-    { name = "imagesize" },
-    { name = "jinja2" },
-    { name = "packaging" },
-    { name = "pygments" },
-    { name = "requests" },
-    { name = "roman-numerals" },
-    { name = "snowballstemmer" },
-    { name = "sphinxcontrib-applehelp" },
-    { name = "sphinxcontrib-devhelp" },
-    { name = "sphinxcontrib-htmlhelp" },
-    { name = "sphinxcontrib-jsmath" },
-    { name = "sphinxcontrib-qthelp" },
-    { name = "sphinxcontrib-serializinghtml" },
+    { name = "alabaster", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "babel", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "colorama", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (python_full_version >= '3.12' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "imagesize", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "jinja2", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "packaging", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "pygments", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "requests", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "roman-numerals", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "snowballstemmer", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-applehelp", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-devhelp", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-jsmath", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-qthelp", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/50/a8c6ccc36d5eacdfd7913ddccd15a9cee03ecafc5ee2bc40e1f168d85022/sphinx-9.0.4.tar.gz", hash = "sha256:594ef59d042972abbc581d8baa577404abe4e6c3b04ef61bd7fc2acbd51f3fa3", size = 8710502, upload-time = "2025-12-04T07:45:27.343Z" }
 wheels = [
@@ -917,23 +919,23 @@ resolution-markers = [
     "python_full_version == '3.12.*'",
 ]
 dependencies = [
-    { name = "alabaster" },
-    { name = "babel" },
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" } },
-    { name = "imagesize" },
-    { name = "jinja2" },
-    { name = "packaging" },
-    { name = "pygments" },
-    { name = "requests" },
-    { name = "roman-numerals" },
-    { name = "snowballstemmer" },
-    { name = "sphinxcontrib-applehelp" },
-    { name = "sphinxcontrib-devhelp" },
-    { name = "sphinxcontrib-htmlhelp" },
-    { name = "sphinxcontrib-jsmath" },
-    { name = "sphinxcontrib-qthelp" },
-    { name = "sphinxcontrib-serializinghtml" },
+    { name = "alabaster", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "babel", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "colorama", marker = "(python_full_version == '3.12.*' and sys_platform == 'win32') or (python_full_version != '3.12.*' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (python_full_version != '3.12.*' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (python_full_version != '3.12.*' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "docutils", version = "0.22.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "imagesize", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "jinja2", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "packaging", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "pygments", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "requests", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "roman-numerals", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "snowballstemmer", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-applehelp", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-devhelp", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-jsmath", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-qthelp", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz", hash = "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc", size = 8725638, upload-time = "2026-10-20T00:41:13.96Z" }
 wheels = [
@@ -948,23 +950,23 @@ resolution-markers = [
     "python_full_version >= '3.13'",
 ]
 dependencies = [
-    { name = "alabaster" },
-    { name = "babel" },
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils", version = "0.23", source = { registry = "https://pypi.org/simple" } },
-    { name = "imagesize" },
-    { name = "jinja2" },
-    { name = "packaging" },
-    { name = "pygments" },
-    { name = "requests" },
-    { name = "roman-numerals" },
-    { name = "snowballstemmer" },
-    { name = "sphinxcontrib-applehelp" },
-    { name = "sphinxcontrib-devhelp" },
-    { name = "sphinxcontrib-htmlhelp" },
-    { name = "sphinxcontrib-jsmath" },
-    { name = "sphinxcontrib-qthelp" },
-    { name = "sphinxcontrib-serializinghtml" },
+    { name = "alabaster", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "babel", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "colorama", marker = "(python_full_version >= '3.13' and sys_platform == 'win32') or (python_full_version < '3.13' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (python_full_version < '3.13' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (python_full_version < '3.13' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (sys_platform != 'win32' and extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "docutils", version = "0.23", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "imagesize", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "jinja2", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "packaging", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "pygments", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "requests", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "roman-numerals", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "snowballstemmer", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-applehelp", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-devhelp", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-jsmath", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-qthelp", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/64/d4/413466f0be8b1cb0e3e43893a148b96d7462d0923d82b4166b21afc5f30c/sphinx-9.2.0.tar.gz", hash = "sha256:90470459f3cab15d9dfed146c71cf77694b0445df17b2e0e69059cb9f7fc9ee4", size = 8782438, upload-time = "2026-10-21T00:05:15.019Z" }
 wheels = [
@@ -976,9 +978,9 @@ name = "sphinx-basic-ng"
 version = "1.0.0b2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/98/0b/a866924ded68efec7a1759587a4e478aec7559d8165fac8b2ad1c0e774d6/sphinx_basic_ng-1.0.0b2.tar.gz", hash = "sha256:9ec55a47c90c8c002b5960c57492ec3021f5193cb26cebc2dc4ea226848651c9", size = 20736, upload-time = "2023-07-08T18:40:54.166Z" }
 wheels = [
@@ -990,9 +992,9 @@ name = "sphinx-copybutton"
 version = "0.5.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django60') or (extra == 'group-22-inline-snapshot-django-django52' and extra == 'group-22-inline-snapshot-django-django61') or (extra == 'group-22-inline-snapshot-django-django60' and extra == 'group-22-inline-snapshot-django-django61')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fc/2b/a964715e7f5295f77509e59309959f4125122d648f86b4fe7d70ca1d882c/sphinx-copybutton-0.5.2.tar.gz", hash = "sha256:4cf17c82fb9646d1bc9ca92ac280813a3b605d8c421225fd9913154103ee1fbd", size = 23039, upload-time = "2023-04-14T08:10:22.998Z" }
 wheels = [
@@ -1134,6 +1136,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d9/68/f1b440335057bfce71b6e50a9d09445aa2ecbd08359a337976627b8409e7/tzdata-2026.5.tar.gz", hash = "sha256:8cc73c0a0bfca7dbfa59235d60b2eff82231dee33f53d206db1acd9173cfc0a7", size = 200404, upload-time = "2026-10-03T09:23:14.143Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/94/21/1e5995a1c920cce14e4bffae20c665ec10e7ed03ab25e006cd741092b718/tzdata-2026.5-py2.py3-none-any.whl", hash = "sha256:b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac", size = 347996, upload-time = "2026-10-03T09:23:12.535Z" },
+]
+
+[[package]]
+name = "unittest-parametrize"
+version = "1.9.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d7/10/1cd6a2afc49aca2a67076844bd2d0ed75bd28400a539250694dbdcb6303d/unittest_parametrize-1.9.0.tar.gz", hash = "sha256:bc3b644539decbe309f4d0bea5a42b9c3b98610f800c315169ca541a48a6d2e8", size = 10521, upload-time = "2026-09-16T20:32:56.37Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cc/40/a9437d31cf526a871f6c4545933785bae92624270ee0cf10d748ba6f59b3/unittest_parametrize-1.9.0-py3-none-any.whl", hash = "sha256:9c978e54972f88acda08350e875a69113eaead25b5f6e4bab2541572bb459d13", size = 10585, upload-time = "2026-09-16T20:32:54.984Z" },
 ]
 
 [[package]]
