@@ -7,15 +7,25 @@ Unreleased
 
 * Drop Python 3.10 support.
 
+  `PR #75 <https://github.com/adamchainz/inline-snapshot-django/pull/75>`__.
+
 * Support Python 3.15.
+
+  `PR #70 <https://github.com/adamchainz/inline-snapshot-django/pull/70>`__.
 
 * Switch package build backend from setuptools to `uv_build <https://docs.astral.sh/uv/concepts/build-backend/>`__.
   This makes builds with uv about nine times faster, since uv runs the backend natively, without creating a build environment or spawning a Python process.
   Additionally, source distributions no longer include test files, which setuptools previously included incompletely, missing the files needed to actually run them.
 
+  `PR #69 <https://github.com/adamchainz/inline-snapshot-django/pull/69>`__.
+
 * Add Django 6.1 support.
 
+  `PR #63 <https://github.com/adamchainz/inline-snapshot-django/pull/63>`__.
+
 * Drop Django 4.2 to 5.1 support.
+
+  `PR #62 <https://github.com/adamchainz/inline-snapshot-django/pull/62>`__.
 
 1.4.0 (2026-02-12)
 ------------------
