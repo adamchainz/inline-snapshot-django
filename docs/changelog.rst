@@ -5,13 +5,21 @@ Changelog
 Unreleased
 ----------
 
+* Support Python 3.15.
+
+  `PR #70 <https://github.com/adamchainz/inline-snapshot-django/pull/70>`__.
+
 * Drop Python 3.10 support.
 
   `PR #75 <https://github.com/adamchainz/inline-snapshot-django/pull/75>`__.
 
-* Support Python 3.15.
+* Add Django 6.1 support.
 
-  `PR #70 <https://github.com/adamchainz/inline-snapshot-django/pull/70>`__.
+  `PR #63 <https://github.com/adamchainz/inline-snapshot-django/pull/63>`__.
+
+* Drop Django 4.2 to 5.1 support.
+
+  `PR #62 <https://github.com/adamchainz/inline-snapshot-django/pull/62>`__.
 
 * Add ``snapshot_cache_ops()`` to capture cache operations.
 
@@ -26,14 +34,6 @@ Unreleased
   Additionally, source distributions no longer include test files, which setuptools previously included incompletely, missing the files needed to actually run them.
 
   `PR #69 <https://github.com/adamchainz/inline-snapshot-django/pull/69>`__.
-
-* Add Django 6.1 support.
-
-  `PR #63 <https://github.com/adamchainz/inline-snapshot-django/pull/63>`__.
-
-* Drop Django 4.2 to 5.1 support.
-
-  `PR #62 <https://github.com/adamchainz/inline-snapshot-django/pull/62>`__.
 
 1.4.0 (2026-02-12)
 ------------------
