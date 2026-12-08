@@ -12,7 +12,7 @@ from django.core.cache import InvalidCacheBackendError, cache, caches
 from django.core.cache.backends.base import BaseCache
 from django.core.cache.backends.locmem import LocMemCache
 from django.core.management import call_command
-from django.db import connection
+from django.db import connection, connections
 from django.db.backends.utils import logger as sql_logger
 from django.db.utils import OperationalError
 from django.test import SimpleTestCase, TestCase
@@ -253,6 +253,25 @@ class SnapshotQueriesTests(ParametrizedTestCase, TestCase):
                 'SELECT COUNT(*) AS "__count" FROM "tests_character"',
             ]
         )
+
+
+class SnapshotQueriesDefaultDatabaseOnlyTests(TestCase):
+    def test_disallowed_database_not_connected(self):
+        # Simulate the 'other' database not being connected yet, as can happen
+        # with server-based databases. TestCase forbids connecting to it.
+        other = connections["other"]
+        with (
+            mock.patch.object(other, "connection", None),
+            snapshot_queries() as snap,
+        ):
+            Character.objects.count()
+
+        assert snap == snapshot(
+            [
+                "SELECT ... FROM tests_character",
+            ]
+        )
+        assert other.force_debug_cursor is False
 
 
 ORIGINAL_LOCMEM_METHODS = dict(vars(LocMemCache))

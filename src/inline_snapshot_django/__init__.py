@@ -15,6 +15,7 @@ from django.core.signals import request_started
 from django.db import DEFAULT_DB_ALIAS, connections, reset_queries
 from django.db.backends.base.base import BaseDatabaseWrapper
 from django.db.backends.utils import logger as sql_logger
+from django.test.testcases import DatabaseOperationForbidden  # type: ignore[attr-defined]
 
 
 @contextmanager
@@ -43,7 +44,12 @@ def snapshot_queries(
             connection = connections[alias]
             force_debug_cursors.append((connection, connection.force_debug_cursor))
             connection.force_debug_cursor = True
-            connection.ensure_connection()
+            try:
+                connection.ensure_connection()
+            except DatabaseOperationForbidden:
+                # The test case does not allow this database, so no queries
+                # can run on it anyway.
+                pass
 
         reset_queries_disconnected = request_started.disconnect(reset_queries)
 
