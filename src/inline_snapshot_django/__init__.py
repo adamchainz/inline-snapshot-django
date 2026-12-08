@@ -13,6 +13,7 @@ from django.core.cache import DEFAULT_CACHE_ALIAS, caches
 from django.core.cache.backends.base import BaseCache
 from django.core.signals import request_started
 from django.db import DEFAULT_DB_ALIAS, connections, reset_queries
+from django.db.backends.base.base import BaseDatabaseWrapper
 from django.db.backends.utils import logger as sql_logger
 
 
@@ -30,27 +31,29 @@ def snapshot_queries(
     else:
         aliases = list(dict.fromkeys(using))
 
-    # State management copied from Django’s CaptureQueriesContext
-    force_debug_cursors = []
-    for alias in aliases:
-        connection = connections[alias]
-        force_debug_cursors.append(connection.force_debug_cursor)
-        connection.force_debug_cursor = True
-        connection.ensure_connection()
-
-    reset_queries_disconnected = request_started.disconnect(reset_queries)
-
     queries: list[tuple[str, str]] = []
     record: list[str | tuple[str, str]] = []
+    # State management copied from Django’s CaptureQueriesContext. Setup is
+    # inside the try, so state is restored if it fails partway, such as for
+    # an invalid alias.
+    force_debug_cursors: list[tuple[BaseDatabaseWrapper, bool]] = []
+    reset_queries_disconnected = False
     try:
+        for alias in aliases:
+            connection = connections[alias]
+            force_debug_cursors.append((connection, connection.force_debug_cursor))
+            connection.force_debug_cursor = True
+            connection.ensure_connection()
+
+        reset_queries_disconnected = request_started.disconnect(reset_queries)
+
         with _capture_debug_logged_queries(aliases, queries):
             yield record
     finally:
         if reset_queries_disconnected:
             request_started.connect(reset_queries)
 
-        for alias, force_debug_cursor in zip(aliases, force_debug_cursors):
-            connection = connections[alias]
+        for connection, force_debug_cursor in force_debug_cursors:
             connection.force_debug_cursor = force_debug_cursor
 
     queries_by_alias = defaultdict(list)
