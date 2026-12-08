@@ -3,6 +3,7 @@ from __future__ import annotations
 import inspect
 import threading
 from textwrap import dedent
+from typing import Any
 from unittest import expectedFailure, mock
 
 import django
@@ -27,7 +28,7 @@ from inline_snapshot_django import (
 from tests.models import Character
 
 
-class SnapshotQueriesTests(TestCase):
+class SnapshotQueriesTests(ParametrizedTestCase, TestCase):
     databases = {"default", "other"}
 
     @pytest.mark.skipif(django.VERSION < (6, 0), reason="Django 6.0+")
@@ -83,19 +84,28 @@ class SnapshotQueriesTests(TestCase):
         )
         assert source == expected
 
-    def test_ignored_logging_messages(self):
+    @parametrize(
+        "kwargs",
+        [
+            param({}, id="no_extra"),
+            param({"extra": 12}, id="extra_not_dict"),
+            param({"extra": {}}, id="extra_empty"),
+            param({"extra": {"alias": "default"}}, id="extra_alias_only"),
+            param({"extra": {"sql": "SELECT 1"}}, id="extra_sql_only"),
+            param(
+                {"extra": {"alias": "unknown", "sql": "SELECT 1"}},
+                id="extra_unknown_alias",
+            ),
+        ],
+    )
+    def test_ignored_logging_messages(self, kwargs: dict[str, Any]) -> None:
         """
-        Various unknown usage of the sql logger should result in any captured queries
+        Unknown usage of the sql logger should not result in captured queries.
         """
         with snapshot_queries() as snap:
-            sql_logger.debug("what")
-            sql_logger.debug("what", extra=12)  # type: ignore[arg-type]
-            sql_logger.debug("what", extra={})
-            sql_logger.debug("what", extra={"alias": "default"})
-            sql_logger.debug("what", extra={"sql": "SELECT 1"})
-            sql_logger.debug("what", extra={"alias": "unknown", "sql": "SELECT 1"})
+            sql_logger.debug("what", **kwargs)
 
-        assert snap == snapshot([])
+        assert snap == []
 
     def test_single_query(self):
         with snapshot_queries() as snap:
@@ -354,19 +364,20 @@ class SnapshotCacheOpsTests(ParametrizedTestCase, SimpleTestCase):
             ]
         )
 
-    def test_using_caches(self):
-        with snapshot_cache_ops(using={"other"}) as snap:
+    @parametrize(
+        "using",
+        [
+            param("other", id="str"),
+            param({"other"}, id="set"),
+            param(["other"], id="list"),
+        ],
+    )
+    def test_using_other_cache(self, using: str | set[str] | list[str]) -> None:
+        with snapshot_cache_ops(using=using) as snap:
             caches["default"].get("foo")
             caches["other"].get("foo")
 
-        assert snap == snapshot([("other", "get", "foo")])
-
-    def test_using_single_alias(self):
-        with snapshot_cache_ops(using="other") as snap:
-            caches["default"].get("foo")
-            caches["other"].get("foo")
-
-        assert snap == snapshot([("other", "get", "foo")])
+        assert snap == [("other", "get", "foo")]
 
     def test_using_multiple_caches(self):
         with snapshot_cache_ops() as snap:
