@@ -15,7 +15,7 @@ from django.core.signals import request_started
 from django.db import DEFAULT_DB_ALIAS, connections, reset_queries
 from django.db.backends.base.base import BaseDatabaseWrapper
 from django.db.backends.utils import logger as sql_logger
-from django.test.testcases import DatabaseOperationForbidden  # type: ignore[attr-defined]
+from django.test.testcases import DatabaseOperationForbidden
 
 
 @contextmanager
